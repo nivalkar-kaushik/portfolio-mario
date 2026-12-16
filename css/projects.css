@@ -1,0 +1,447 @@
+/*
+ * Water level for the projects, exactly one screen tall. Sizes in art pixels are multiplied by --px.
+ * js/projects.js reads --px, --ground and --playable.
+ *
+ * Fonts, canvas layers, buttons for touch and the bottom strip come from hero.css and skills.css.
+ * --bed is the open water under the cards. The arch and the "?" block need about 43 of it.
+ */
+
+/* Stepped pixel frames, stretched as nine slices */
+:root {
+  --frame-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23062064' d='M6 0h12v1H6zM5 1h14v1H5zM4 2h16v1H4zM3 3h18v1H3zM2 4h20v1H2zM1 5h22v1H1zM0 6h24v12H0zM1 18h22v1H1zM2 19h20v1H2zM3 20h18v1H3zM4 21h16v1H4zM5 22h14v1H5zM6 23h12v1H6z'/%3E%3Cpath fill='%23c8f6ff' d='M6 1h12v1H6zM5 2h14v1H5zM4 3h16v1H4zM3 4h18v1H3zM2 5h20v1H2zM1 6h22v12H1zM2 18h20v1H2zM3 19h18v1H3zM4 20h16v1H4zM5 21h14v1H5zM6 22h12v1H6z'/%3E%3Cpath fill='%235cc8fb' d='M7 2h10v1H7zM6 3h12v1H6zM5 4h14v1H5zM4 5h16v1H4zM3 6h18v1H3zM2 7h20v10H2zM3 17h18v1H3zM4 18h16v1H4zM5 19h14v1H5zM6 20h12v1H6zM7 21h10v1H7z'/%3E%3Cpath fill='%231c7fe0' d='M7 3h10v1H7zM6 4h12v1H6zM5 5h14v1H5zM4 6h16v1H4zM3 7h18v10H3zM4 17h16v1H4zM5 18h14v1H5zM6 19h12v1H6zM7 20h10v1H7z'/%3E%3Cpath fill='%230b45a8' d='M8 4h8v1H8zM7 5h10v1H7zM6 6h12v1H6zM5 7h14v1H5zM4 8h16v8H4zM5 16h14v1H5zM6 17h12v1H6zM7 18h10v1H7zM8 19h8v1H8z'/%3E%3C/svg%3E");
+  --frame-card-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1c00' d='M6 0h12v1H6zM5 1h14v1H5zM4 2h16v1H4zM3 3h18v1H3zM2 4h20v1H2zM1 5h22v1H1zM0 6h24v12H0zM1 18h22v1H1zM2 19h20v1H2zM3 20h18v1H3zM4 21h16v1H4zM5 22h14v1H5zM6 23h12v1H6z'/%3E%3Cpath fill='%23fff3b0' d='M6 1h12v1H6zM5 2h14v1H5zM4 3h16v1H4zM3 4h18v1H3zM2 5h20v1H2zM1 6h22v12H1zM2 18h20v1H2zM3 19h18v1H3zM4 20h16v1H4zM5 21h14v1H5zM6 22h12v1H6z'/%3E%3Cpath fill='%23ffc928' d='M7 2h10v1H7zM6 3h12v1H6zM5 4h14v1H5zM4 5h16v1H4zM3 6h18v1H3zM2 7h20v10H2zM3 17h18v1H3zM4 18h16v1H4zM5 19h14v1H5zM6 20h12v1H6zM7 21h10v1H7z'/%3E%3Cpath fill='%23e08a12' d='M7 3h10v1H7zM6 4h12v1H6zM5 5h14v1H5zM4 6h16v1H4zM3 7h18v10H3zM4 17h16v1H4zM5 18h14v1H5zM6 19h12v1H6zM7 20h10v1H7z'/%3E%3Cpath fill='%230d4db8' d='M8 4h8v1H8zM7 5h10v1H7zM6 6h12v1H6zM5 7h14v1H5zM4 8h16v8H4zM5 16h14v1H5zM6 17h12v1H6zM7 18h10v1H7zM8 19h8v1H8z'/%3E%3C/svg%3E");
+  --frame-plaque: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1c00' d='M1 0h12v1H1zM0 1h14v12H0zM1 13h12v1H1z'/%3E%3Cpath fill='%23fbe3ae' d='M1 1h12v12H1z'/%3E%3Cpath fill='%23fff8df' d='M1 1h12v1H1zM1 2h1v10H1z'/%3E%3Cpath fill='%23d9a95f' d='M1 12h12v1H1zM12 2h1v10h-1z'/%3E%3Cpath fill='%238a5a24' d='M2 2h1v1H2zM11 2h1v1h-1zM2 11h1v1H2zM11 11h1v1h-1z'/%3E%3C/svg%3E");
+  --frame-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23062064' d='M3 0h8v1H3zM2 1h10v1H2zM1 2h12v1H1zM0 3h14v8H0zM1 11h12v1H1zM2 12h10v1H2zM3 13h8v1H3z'/%3E%3Cpath fill='%233f9bf5' d='M3 1h8v1H3zM2 2h10v1H2zM1 3h12v8H1zM2 11h10v1H2zM3 12h8v1H3z'/%3E%3Cpath fill='%230f4fb8' d='M4 2h6v1H4zM3 3h8v1H3zM2 4h10v6H2zM3 10h8v1H3zM4 11h6v1H4z'/%3E%3C/svg%3E");
+  --frame-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1c00' d='M2 0h10v1H2zM1 1h12v1H1zM0 2h14v10H0zM1 12h12v1H1zM2 13h10v1H2z'/%3E%3Cpath fill='%23ffc928' d='M2 1h10v1H2zM1 2h12v10H1zM2 12h10v1H2z'/%3E%3Cpath fill='%23fff0a8' d='M2 1h10v1H2zM1 2h1v3H1z'/%3E%3Cpath fill='%23e08a12' d='M2 12h10v1H2zM1 11h12v1H1z'/%3E%3C/svg%3E");
+  --frame-wood: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%232b1204' d='M2 0h10v1H2zM1 1h12v1H1zM0 2h14v10H0zM1 12h12v1H1zM2 13h10v1H2z'/%3E%3Cpath fill='%239c4a1c' d='M2 1h10v1H2zM1 2h12v10H1zM2 12h10v1H2z'/%3E%3Cpath fill='%23d58247' d='M2 1h10v1H2zM1 2h1v3H1z'/%3E%3Cpath fill='%236e300f' d='M2 12h10v1H2zM1 11h12v1H1z'/%3E%3C/svg%3E");
+  --frame-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%233a0d10' d='M2 0h10v1H2zM1 1h12v1H1zM0 2h14v10H0zM1 12h12v1H1zM2 13h10v1H2z'/%3E%3Cpath fill='%23d8322a' d='M2 1h10v1H2zM1 2h12v10H1zM2 12h10v1H2z'/%3E%3Cpath fill='%23ff8d70' d='M2 1h10v1H2zM1 2h1v3H1z'/%3E%3Cpath fill='%23a81f24' d='M2 12h10v1H2zM1 11h12v1H1z'/%3E%3C/svg%3E");
+}
+
+.frame { position: relative; isolation: isolate; }
+
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: calc(var(--slice, 4) * var(--step, 3px)) solid transparent;
+  border-image: var(--frame) var(--slice, 4) fill / calc(var(--slice, 4) * var(--step, 3px));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.projects {
+  --px: 3;
+  --ground: 14;
+  --bed: 45;
+  --playable: 1;
+  --step: 3px;
+  --floor: calc(var(--ground) * var(--px) * 1px);
+  --gap: clamp(10px, 1.5vw, 34px);
+  --start: clamp(24px, 6vw, 130px);
+  --end: var(--start);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  font-family: "Jersey 20", ui-monospace, monospace;
+  font-weight: 400;
+  background: #0e78e6;
+}
+
+/* ---------- Sign ---------- */
+
+.heading {
+  position: absolute;
+  z-index: 1;
+  inset: clamp(14px, 7vh, 84px) 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: clamp(4px, 1vh, 12px);
+}
+
+.sign {
+  --frame: var(--frame-wood);
+  --star: calc(27px * var(--star-scale));
+  --star-scale: 2;
+  padding: .1em 1em .2em;
+  font-size: clamp(2.25rem, min(5vw, 9vh), 6rem);
+}
+
+/* Planks behind the sign, under the stars */
+.sign::after {
+  --end-size: calc(var(--star) * .72);
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 22% calc(var(--end-size) * -1) 20%;
+  background: linear-gradient(#c06a30 4px, #8a3f17 4px calc(100% - 4px), #5f290d 0);
+  border: var(--step) solid #2b1204;
+}
+
+/* Grain */
+.sign__face {
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--step) * 3) calc(var(--step) * 4);
+  background:
+    linear-gradient(#6e300f, #6e300f) 4% 22% / 22% 3px,
+    linear-gradient(#6e300f, #6e300f) 38% 92% / 26% 3px,
+    linear-gradient(#6e300f, #6e300f) 88% 16% / 18% 3px,
+    linear-gradient(#b86130, #b86130) 12% 74% / 14% 3px,
+    linear-gradient(#b86130, #b86130) 70% 8% / 20% 3px,
+    linear-gradient(#b86130, #b86130) 96% 80% / 12% 3px;
+  background-repeat: no-repeat;
+}
+
+.sign h2 {
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow:
+    .045em 0 0 #2b1204, -.045em 0 0 #2b1204, 0 -.045em 0 #2b1204,
+    .045em .045em 0 #2b1204, -.045em .045em 0 #2b1204, 0 .1em 0 #2b1204;
+}
+
+.sign h2 span { color: var(--gold); }
+
+.star {
+  position: absolute;
+  top: 50%;
+  width: var(--star);
+  height: var(--star);
+  translate: 0 -52%;
+  image-rendering: pixelated;
+}
+
+.star--start { right: calc(100% - var(--star) * .28); }
+.star--end { left: calc(100% - var(--star) * .28); }
+
+.heading__sub {
+  --frame: var(--frame-pill);
+  padding: .22em 1em .34em;
+  font-size: clamp(1.125rem, min(1.9vw, 3.4vh), 2.25rem);
+  letter-spacing: .04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+/* Side lines */
+.heading__sub::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: calc(50% - 1px) -3.6em auto;
+  height: 3px;
+  background: linear-gradient(90deg, #d6f1ff 2.6em, transparent 0 calc(100% - 2.6em), #d6f1ff 0);
+}
+
+/* ---------- Cards ---------- */
+
+.cards {
+  position: absolute;
+  z-index: 1;
+  top: 29.5%;
+  right: var(--end);
+  bottom: calc(var(--floor) + var(--bed) * var(--px) * 1px);
+  left: var(--start);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  list-style: none;
+}
+
+.cards > li { position: relative; min-height: 0; container-type: size; }
+
+.card {
+  --frame: var(--frame-card);
+  --slice: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: calc(var(--step) * 4) calc(var(--step) * 4) calc(var(--step) * 4 + 3cqh);
+  text-align: center;
+  color: #fff;
+}
+
+/* Coral over the lower corners, above the frame and under the text */
+.card__reef {
+  position: absolute;
+  z-index: -1;
+  inset: auto -6px -4px;
+  width: calc(100% + 12px);
+  height: 64px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.art { position: relative; flex: 1 1 0; width: 100%; min-height: 0; overflow: hidden; }
+.art canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+
+.card h3 {
+  --frame: var(--frame-plaque);
+  --slice: 4;
+  flex: none;
+  min-width: 84%;
+  margin-top: calc(var(--step) * -3);
+  padding: .28em .7em .38em;
+  color: #1c1230;
+  font-size: clamp(1.125rem, min(8.6cqw, 8cqh), 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.card p {
+  flex: none;
+  margin-top: 2.6cqh;
+  font-size: clamp(1.0625rem, min(7cqw, 6cqh), 2.125rem);
+  line-height: 1.02;
+  padding-inline: 2cqw;
+  text-shadow: 0 2px 0 #062064;
+  min-height: 3.06em; /* three lines, so the four pictures match */
+  text-wrap: balance;
+}
+
+.chips {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2.8cqh;
+  list-style: none;
+}
+
+.chips li {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  padding: .16em .5em .22em .3em;
+  font-size: clamp(.875rem, min(6.4cqw, 5.4cqh), 1.875rem);
+  white-space: nowrap;
+  line-height: 1;
+  color: #fff;
+  background: var(--chip);
+  border: 2px solid rgb(255 255 255 / .35);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #062064, inset 0 -3px 0 rgb(0 0 0 / .22);
+}
+
+.chips img, .chips svg { width: 1.1em; height: 1.1em; }
+/* The logo files are dark; on the coloured chips they are shown in white */
+.chips img { filter: brightness(0) invert(1); }
+
+.chip--fastapi { --chip: #0a6fc2; }
+.chip--langgraph { --chip: #6a3fd0; }
+.chip--kafka { --chip: #bf4d08; }
+.chip--django { --chip: #0f7a43; }
+.chip--docker { --chip: #1560c4; }
+.chip--ml { --chip: #6a3fd0; }
+.chip--python { --chip: #1c5fae; }
+
+.view {
+  flex: none;
+  margin-top: 3.2cqh;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The whole card opens the project */
+.view::after { content: ""; position: absolute; inset: 0; }
+
+.button {
+  --frame: var(--frame-gold);
+  --slice: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  padding: .35em 1.2em .45em;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #2b1408;
+}
+
+.button svg { flex: none; width: .75em; height: .75em; }
+
+.view .button {
+  min-height: clamp(36px, 12cqh, 60px);
+  font-size: clamp(1.125rem, min(7.4cqw, 6.6cqh), 2.125rem);
+}
+
+.cards > li:hover .card { --frame: var(--frame-card-on); }
+
+.view:hover .button, .code:hover, .close:hover { filter: brightness(1.12); }
+.view:hover svg { translate: 4px 0; }
+
+.view:focus-visible { outline: none; box-shadow: none; }
+.view:focus-visible .button,
+.projects-dialog :focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects-dialog[open] { animation: pop .18s steps(4); }
+  @keyframes pop { from { translate: 0 24px; opacity: 0; } }
+}
+
+/* ---------- Bottom strip ---------- */
+
+.projects .floor { height: var(--floor); padding-inline: 12px; white-space: nowrap; }
+.projects .floor__hint { padding-block: 1px; background: var(--ink); }
+.projects .floor__back { padding-block: 1px; }
+.projects .floor kbd { margin-left: 8px; }
+.projects .floor kbd:nth-child(-n + 2) { margin-left: 0; }
+
+/* ---------- Dialog ---------- */
+
+.projects-dialog {
+  width: min(560px, 100vw - 24px);
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px);
+  margin: auto;
+  overflow: visible;
+  background: none;
+  border: 0;
+  font-family: "Jersey 20", ui-monospace, monospace;
+  font-weight: 400;
+  color: #fff;
+}
+
+.projects-dialog::backdrop { background: rgb(6 18 52 / .72); }
+
+.sheet { --frame: var(--frame-card-on); --slice: 9; --step: 3px; padding: 18px; }
+
+.sheet__scroll {
+  max-height: calc(100vh - 56px);
+  max-height: calc(100dvh - 56px);
+  overflow-y: auto;
+  padding: 0 6px 6px;
+}
+
+.sheet .art { height: clamp(110px, 26vh, 190px); }
+.sheet h3 { margin-top: 14px; font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.1; }
+
+.sheet__facts { margin: 10px 0 0 1.1em; font-size: 1.3125rem; line-height: 1.15; }
+.sheet__facts li { margin-top: 5px; }
+.sheet__facts li::marker { content: "■  "; font-size: .6em; color: var(--gold); }
+
+.sheet__tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; list-style: none; }
+.sheet__tech li { padding: 3px 10px 4px; font-size: 1.125rem; line-height: 1.1; color: #fff; background: #1c6fd6; border: 2px solid #062064; }
+
+.code { width: fit-content; min-height: 44px; margin: 16px 0 4px; font-size: 1.375rem; }
+
+.close {
+  --frame: var(--frame-red);
+  --slice: 4;
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.close svg { width: 18px; height: 18px; }
+
+/* ---------- Wide-screen sizes ---------- */
+
+@media (min-width: 1500px) and (min-height: 860px) {
+  .projects { --step: 4px; }
+  .sign { --star-scale: 3; }
+}
+
+@media (min-width: 1900px) and (min-height: 1060px) {
+  .projects { --px: 4; --ground: 12; }
+}
+
+@media (max-height: 785px), (max-width: 1180px) {
+  .projects { --px: 2; --ground: 19; }
+}
+
+@media (max-height: 720px) {
+  .projects { --step: 2px; }
+}
+
+/* Room for the on-screen buttons */
+@media (pointer: coarse) {
+  .projects { --ground: 28; }
+}
+
+@media (pointer: coarse) and (max-height: 785px), (pointer: coarse) and (max-width: 1180px) {
+  .projects { --ground: 42; }
+}
+
+/* ---------- Phones and small tablets: cards two by two to tap, all below the water line ---------- */
+
+@media (max-width: 999px) {
+  .projects {
+    --px: 2;
+    --ground: 19;
+    --bed: 40;
+    --playable: 0;
+    --step: 2px;
+    --start: 12px;
+    --end: 12px;
+    --gap: 10px;
+    min-height: 600px;
+  }
+
+  .heading { inset-block-start: 12px; gap: 6px; }
+  .sign { font-size: clamp(1.75rem, 9vw, 3.5rem); --star-scale: 1.5; }
+  .heading__sub { font-size: clamp(1.125rem, 5vw, 1.75rem); }
+  .cards { top: 21%; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .card { padding: 8px 8px 10px; }
+  .card h3 { padding-inline: .4em; font-size: clamp(1rem, min(8.6cqw, 8cqh), 2.75rem); }
+  .chips { gap: 5px; }
+  .projects .floor { padding-left: 12px; }
+  .projects .pad { display: none; }
+}
+
+@media (min-width: 600px) and (max-width: 999px) {
+  .projects { --start: 24px; --end: 24px; --gap: 16px; }
+}
+
+/* Wide but short: the picture moves beside the text */
+@media (min-width: 600px) and (max-width: 999px) and (max-height: 800px) {
+  .card {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    column-gap: 12px;
+    justify-items: center;
+  }
+  .card .art { grid-area: 1 / 1 / -1 / 2; height: 100%; }
+  .card h3 { grid-area: 2 / 2; margin-top: 0; min-width: 0; font-size: clamp(1.125rem, 5cqw, 1.5rem); }
+  .card p { grid-column: 2; min-height: 0; font-size: clamp(1rem, 4.4cqw, 1.25rem); }
+  .chips { grid-column: 2; font-size: 1rem; }
+  .view { grid-column: 2; }
+}
+
+@media (min-width: 600px) and (max-width: 999px) and (min-height: 801px) {
+  .projects { --px: 3; --ground: 13; --step: 3px; }
+  .sign { --star-scale: 2; font-size: clamp(2.5rem, 7vw, 3.75rem); }
+  .heading { inset-block-start: 22px; }
+}

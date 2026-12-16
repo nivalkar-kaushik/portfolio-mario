@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaushik Nivalkar | Backend Developer</title>
+  <meta name="description" content="Kaushik Nivalkar is a backend developer in Mumbai working with Python, Django and FastAPI.">
+  <meta name="theme-color" content="#1559c7">
+  <link rel="icon" href="assets/img/mushroom.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Raise v after changing a file, so browsers drop their saved copy -->
+  <link rel="stylesheet" href="css/hero.css?v=4">
+  <link rel="stylesheet" href="css/skills.css?v=4">
+  <link rel="stylesheet" href="css/projects.css?v=4">
+  <link rel="stylesheet" href="css/contact.css?v=4">
+  <script src="js/sprites.js?v=4" defer></script>
+  <script src="js/scenery.js?v=4" defer></script>
+  <script src="js/engine.js?v=4" defer></script>
+  <script src="js/hero.js?v=4" defer></script>
+  <script src="js/skills.js?v=4" defer></script>
+  <script src="js/projects-art.js?v=4" defer></script>
+  <script src="js/projects-scene.js?v=4" defer></script>
+  <script src="js/projects.js?v=4" defer></script>
+  <script src="js/contact-scene.js?v=4" defer></script>
+  <script src="js/contact.js?v=4" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" hidden>
+    <symbol id="arrow" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M0 3h6v2H0zM4 0h2v2H4zM5 1h2v2H5zM6 2h2v4H6zM5 5h2v2H5zM4 6h2v2H4z"/></symbol>
+    <symbol id="cross" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0z"/></symbol>
+  </svg>
+
+  <main>
+    <section class="hero" id="home" data-hero>
+      <canvas class="layer layer--back" data-layer-back aria-hidden="true"></canvas>
+
+      <header class="nav">
+        <a class="brand" href="#home">
+          <img src="assets/img/mushroom.svg" alt="" width="36" height="36">
+          KAUSHIK.DEV
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#home" aria-current="page">Home</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="talk" href="mailto:nivalkarkaushik@gmail.com?subject=Hello%20Kaushik">Let's Talk</a>
+      </header>
+
+      <div class="copy">
+        <h1>
+          <span class="copy__hey">Hey, I'm</span>
+          <span class="copy__name">Kaushik Nivalkar</span>
+        </h1>
+        <p class="copy__role">Backend Developer building scalable things.</p>
+        <ul class="tags" aria-label="Main skills">
+          <li>
+            <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#6db3f2" d="M3 0h6v5H8v1H4v1H3v2H1V8H0V4h1V3h5V2H3z"/>
+              <path fill="#ffd43b" d="M9 12H3V7h1V6h4V5h1V3h2v1h1v4h-1v1H6v1h3z"/>
+              <path fill="#0b2a66" d="M4 1h1v1H4zM7 10h1v1H7z"/>
+            </svg>
+            Python
+          </li>
+          <li>
+            <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#0f6b45" d="M0 0h12v12H0z"/>
+              <path fill="#fff" d="M4 2h1v7H2V8H1V5h1V4h2zM2 5v3h2V5zM8 2h1v1H8zM8 4h1v6H8v1H6v-1h2z"/>
+            </svg>
+            Django
+          </li>
+          <li>
+            <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#ffd43b" d="M6 0h3v1H8v2H7v1h3v1H9v1H8v1H7v2H6v2H5v1H4V9h1V7H2V6h1V4h1V2h1V1h1z"/>
+            </svg>
+            FastAPI
+          </li>
+          <li>+ More</li>
+        </ul>
+      </div>
+
+      <p class="status"><span class="status__dot" aria-hidden="true"></span>Available for opportunities</p>
+
+      <!-- The game measures these two links and treats them as solid blocks -->
+      <div class="cta" data-cta>
+        <a class="block block--gold" href="assets/cv/cv.pdf" download="Kaushik-Nivalkar-Resume.pdf" data-resume>
+          <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h2v5h2v1H8v1H7v1H5V7H4V6H3V5h2zM0 8h2v2h8V8h2v4H0z"/></svg>
+          Download Resume
+        </a>
+        <a class="block block--blue" href="#projects" data-work>Explore My Work</a>
+        <p class="toast" role="status" data-toast></p>
+      </div>
+
+      <canvas class="layer layer--front" data-layer-front aria-hidden="true"></canvas>
+
+      <p class="hint">
+        <kbd>←</kbd><kbd>→</kbd> move <kbd>Space</kbd> jump<span data-pipe-control> <kbd>↓</kbd> enter the pipe</span>. Hit the resume block, then catch the Claude Code mascot.
+      </p>
+
+      <!-- Touch controls duplicate the keyboard; the resume link itself stays the accessible route -->
+      <div class="pad" data-pad aria-hidden="true">
+        <button type="button" tabindex="-1" data-press="left">◀</button>
+        <button type="button" tabindex="-1" data-press="right">▶</button>
+        <button type="button" tabindex="-1" data-press="down" data-pipe-control>▼</button>
+        <button type="button" tabindex="-1" data-press="jump" class="pad__jump">Jump</button>
+      </div>
+    </section>
+
+    <section class="skills" id="skills" data-skills>
+      <canvas class="layer layer--back" data-layer-back aria-hidden="true"></canvas>
+
+      <!-- The game measures these blocks and treats them as solid on wide screens -->
+      <div class="level" data-level>
+        <div class="title">
+          <h2>Skills</h2>
+          <p class="hud" aria-hidden="true">
+            <svg viewBox="0 0 8 10" shape-rendering="crispEdges"><path fill="#d98a00" d="M2 0h4v1h1v1h1v6H7v1H6v1H2V9H1V8H0V2h1V1h1z"/><path fill="#ffd43b" d="M2 0h4v1h1v7H6v1H1V8H0V2h1V1h1z"/><path fill="#fff" d="M2 1h1v1H2v6H1V2h1z"/></svg>
+            <span data-count>0/29</span>
+            <span>World 1-2</span>
+          </p>
+        </div>
+
+        <div class="group group--languages" data-group>
+          <h3>Languages and frameworks</h3>
+          <ul>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/python.svg" alt="" width="30" height="30"></span><span class="skill__name">Python</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/javascript.svg" alt="" width="30" height="30"></span><span class="skill__name">JavaScript</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/django.svg" alt="" width="30" height="30"></span><span class="skill__name">Django</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/fastapi.svg" alt="" width="30" height="30"></span><span class="skill__name">FastAPI</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/celery.svg" alt="" width="30" height="30"></span><span class="skill__name">Celery</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/nodejs.svg" alt="" width="30" height="30"></span><span class="skill__name">Node.js</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/express.svg" alt="" width="30" height="30"></span><span class="skill__name">Express.js</span></li>
+          </ul>
+        </div>
+
+        <div class="group group--ai" data-group>
+          <h3>AI</h3>
+          <ul>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/langgraph.svg" alt="" width="30" height="30"></span><span class="skill__name">LangGraph</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/langchain.svg" alt="" width="30" height="30"></span><span class="skill__name">LangChain</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/mcp.svg" alt="" width="30" height="30"></span><span class="skill__name">MCP</span></li>
+          </ul>
+        </div>
+
+        <div class="group group--databases" data-group>
+          <h3>Databases and ORM</h3>
+          <ul>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/postgresql.svg" alt="" width="30" height="30"></span><span class="skill__name">PostgreSQL</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/mongodb.svg" alt="" width="30" height="30"></span><span class="skill__name">MongoDB</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/redis.svg" alt="" width="30" height="30"></span><span class="skill__name">Redis</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/mysql.svg" alt="" width="30" height="30"></span><span class="skill__name">MySQL</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/django.svg" alt="" width="30" height="30"></span><span class="skill__name">Django ORM</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/mongoose.svg" alt="" width="30" height="30"></span><span class="skill__name">Mongoose</span></li>
+          </ul>
+        </div>
+
+        <div class="group group--frontend" data-group>
+          <h3>Frontend</h3>
+          <ul>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/tailwind.svg" alt="" width="30" height="30"></span><span class="skill__name">Tailwind CSS</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/htmx.svg" alt="" width="30" height="30"></span><span class="skill__name">HTMX</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/alpine.svg" alt="" width="30" height="30"></span><span class="skill__name">Alpine.js</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/react.svg" alt="" width="30" height="30"></span><span class="skill__name">React (basic)</span></li>
+          </ul>
+        </div>
+
+        <div class="group group--tools" data-group>
+          <h3>Tools</h3>
+          <ul>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/linux.svg" alt="" width="30" height="30"></span><span class="skill__name">Linux</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/git.svg" alt="" width="30" height="30"></span><span class="skill__name">Git</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/rest.svg" alt="" width="30" height="30"></span><span class="skill__name">REST APIs</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/aws.svg" alt="" width="30" height="30"></span><span class="skill__name">AWS</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/docker.svg" alt="" width="30" height="30"></span><span class="skill__name">Docker</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/fabric.svg" alt="" width="30" height="30"></span><span class="skill__name">Fabric</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/kafka.svg" alt="" width="30" height="30"></span><span class="skill__name">Kafka</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/jwt.svg" alt="" width="30" height="30"></span><span class="skill__name">JWT</span></li>
+            <li class="skill" data-skill><span class="skill__block" data-block><img src="assets/img/skills/pydantic.svg" alt="" width="30" height="30"></span><span class="skill__name">Pydantic</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <canvas class="layer layer--front" data-layer-front aria-hidden="true"></canvas>
+
+      <div class="floor">
+        <p class="floor__hint"><kbd>←</kbd><kbd>→</kbd> move <kbd>Space</kbd> jump. Hit every block for its coin. The green pipe <kbd>↓</kbd> leads to the projects.</p>
+        <a class="floor__back" href="#home">Back to World 1-1</a>
+      </div>
+
+      <div class="pad" data-pad aria-hidden="true">
+        <button type="button" tabindex="-1" data-press="left">◀</button>
+        <button type="button" tabindex="-1" data-press="right">▶</button>
+        <button type="button" tabindex="-1" data-press="down">▼</button>
+        <button type="button" tabindex="-1" data-press="jump" class="pad__jump">Jump</button>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title" data-projects>
+      <canvas class="layer layer--back" data-layer-back aria-hidden="true"></canvas>
+
+      <div class="heading">
+        <div class="sign frame">
+          <span class="sign__face" aria-hidden="true"></span>
+          <canvas class="star star--start" data-star aria-hidden="true"></canvas>
+          <h2 id="projects-title">My <span>Projects</span></h2>
+          <canvas class="star star--end" data-star aria-hidden="true"></canvas>
+        </div>
+        <p class="heading__sub frame">Select your next level</p>
+      </div>
+
+      <!-- The pipe, the arch and the block are sized to the space below these cards -->
+      <ul class="cards">
+        <li data-card>
+          <article class="card frame">
+            <canvas class="card__reef" data-reef aria-hidden="true"></canvas>
+            <div class="art" data-art="bank" aria-hidden="true"></div>
+            <h3 class="frame">BankBot</h3>
+            <p>Multi-agent banking assistant using FastAPI, LangGraph and Ollama.</p>
+            <ul class="chips" aria-label="Tech">
+              <li class="chip--fastapi"><img src="assets/img/skills/fastapi.svg" alt="" width="20" height="20">FastAPI</li>
+              <li class="chip--langgraph"><img src="assets/img/skills/langgraph.svg" alt="" width="20" height="20">LangGraph</li>
+            </ul>
+            <button class="view" type="button" aria-haspopup="dialog" data-open="bankbot">
+              <span class="button frame">View Project <svg aria-hidden="true"><use href="#arrow"/></svg></span><span class="sr-only">: BankBot</span>
+            </button>
+          </article>
+        </li>
+        <li data-card>
+          <article class="card frame">
+            <canvas class="card__reef" data-reef aria-hidden="true"></canvas>
+            <div class="art" data-art="kafka" aria-hidden="true"></div>
+            <h3 class="frame">Kafka Order Pipeline</h3>
+            <p>Event-driven order processing with 3x throughput.</p>
+            <ul class="chips" aria-label="Tech">
+              <li class="chip--kafka"><img src="assets/img/skills/kafka.svg" alt="" width="20" height="20">Kafka</li>
+              <li class="chip--fastapi"><img src="assets/img/skills/fastapi.svg" alt="" width="20" height="20">FastAPI</li>
+            </ul>
+            <button class="view" type="button" aria-haspopup="dialog" data-open="kafka">
+              <span class="button frame">View Project <svg aria-hidden="true"><use href="#arrow"/></svg></span><span class="sr-only">: Kafka Order Pipeline</span>
+            </button>
+          </article>
+        </li>
+        <li data-card>
+          <article class="card frame">
+            <canvas class="card__reef" data-reef aria-hidden="true"></canvas>
+            <div class="art" data-art="link" aria-hidden="true"></div>
+            <h3 class="frame">Smart URL Shortener</h3>
+            <p>Django app with analytics, OTP, expiry and rate limiting.</p>
+            <ul class="chips" aria-label="Tech">
+              <li class="chip--django"><img src="assets/img/skills/django.svg" alt="" width="20" height="20">Django</li>
+              <li class="chip--docker"><img src="assets/img/skills/docker.svg" alt="" width="20" height="20">Docker</li>
+            </ul>
+            <button class="view" type="button" aria-haspopup="dialog" data-open="shortener">
+              <span class="button frame">View Project <svg aria-hidden="true"><use href="#arrow"/></svg></span><span class="sr-only">: Smart URL Shortener</span>
+            </button>
+          </article>
+        </li>
+        <li data-card>
+          <article class="card frame">
+            <canvas class="card__reef" data-reef aria-hidden="true"></canvas>
+            <div class="art" data-art="farm" aria-hidden="true"></div>
+            <h3 class="frame">Smart Farming System</h3>
+            <p>ML + IoT crop recommendations and field monitoring.</p>
+            <ul class="chips" aria-label="Tech">
+              <li class="chip--python"><img src="assets/img/skills/python.svg" alt="" width="20" height="20">Python</li>
+              <li class="chip--ml"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h3v3H0zM0 6h3v3H0zM6 3h3v3H6zM3 1h1v1h1v1h1v1H5V3H4V2H3zM5 5h1v1H5v1H4v1H3V7h1V6h1z"/></svg>ML</li>
+            </ul>
+            <button class="view" type="button" aria-haspopup="dialog" data-open="farming">
+              <span class="button frame">View Project <svg aria-hidden="true"><use href="#arrow"/></svg></span><span class="sr-only">: Smart Farming System</span>
+            </button>
+          </article>
+        </li>
+      </ul>
+
+      <canvas class="layer layer--front" data-layer-front aria-hidden="true"></canvas>
+
+      <div class="floor">
+        <p class="floor__hint"><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump <kbd>↓</kbd> enter the arch <kbd>Click</kbd> open a card</p>
+        <a class="floor__back" href="https://github.com/nivalkar-kaushik" target="_blank" rel="noopener noreferrer">More on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="floor__back" href="#home">Back to World 1-1</a>
+      </div>
+
+      <!-- Touch controls duplicate the keyboard; the cards and links stay the accessible route -->
+      <div class="pad" data-pad aria-hidden="true">
+        <button type="button" tabindex="-1" data-press="left">◀</button>
+        <button type="button" tabindex="-1" data-press="right">▶</button>
+        <button type="button" tabindex="-1" data-press="down">▼</button>
+        <button type="button" tabindex="-1" data-press="jump" class="pad__jump">Jump</button>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-contact>
+      <canvas class="layer layer--back" data-layer-back aria-hidden="true"></canvas>
+
+      <div class="heading">
+        <div class="sign frame">
+          <span class="sign__face" aria-hidden="true"></span>
+          <canvas class="star star--start" data-star aria-hidden="true"></canvas>
+          <h2 id="contact-title">Level <span>complete!</span></h2>
+          <canvas class="star star--end" data-star aria-hidden="true"></canvas>
+        </div>
+        <p class="heading__sub frame">Let's work together</p>
+      </div>
+
+      <!-- The game measures these links and treats them as solid blocks on wide screens -->
+      <ul class="reach">
+        <li>
+          <a class="reach__block" href="mailto:nivalkarkaushik@gmail.com?subject=Hello%20Kaushik" data-reach data-copy="nivalkarkaushik@gmail.com">
+            <span class="reach__name"><svg viewBox="0 0 12 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h12v1h-1v1h-1v1H9v1H8v1H7v1H5V5H4V4H3V3H2V2H1V1H0zM0 3h1v1h1v1h1v1h1v1h4V6h1V5h1V4h1V3h1v7H0z"/></svg>Email</span>
+            <span class="reach__address">nivalkarkaushik@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <a class="reach__block" href="https://www.linkedin.com/in/kaushik-nivalkar/" target="_blank" rel="noopener noreferrer" data-reach>
+            <span class="reach__name"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h3v3H0zM0 4h3v8H0zM4 4h3v1h1V4h3v1h1v7H9V7H7v5H4z"/></svg>LinkedIn</span>
+            <span class="reach__address">in/kaushik-nivalkar</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a class="reach__block" href="https://github.com/nivalkar-kaushik" target="_blank" rel="noopener noreferrer" data-reach>
+            <span class="reach__name"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3Z"/></svg>GitHub</span>
+            <span class="reach__address">nivalkar-kaushik</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="notice" role="status" data-notice></p>
+
+      <canvas class="layer layer--front" data-layer-front aria-hidden="true"></canvas>
+
+      <div class="floor">
+        <p class="floor__hint"><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump <kbd>Click</kbd> open a block. Climb the steps and jump on the flagpole.</p>
+        <a class="floor__back" href="#home">Back to World 1-1</a>
+      </div>
+
+      <!-- Touch controls duplicate the keyboard; the links stay the accessible route -->
+      <div class="pad" data-pad aria-hidden="true">
+        <button type="button" tabindex="-1" data-press="left">◀</button>
+        <button type="button" tabindex="-1" data-press="right">▶</button>
+        <button type="button" tabindex="-1" data-press="jump" class="pad__jump">Jump</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="projects-dialog" id="bankbot" aria-labelledby="bankbot-title">
+    <div class="sheet frame">
+      <button class="close frame" type="button" aria-label="Close" data-close><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="sheet__scroll">
+        <div class="art" data-art="bank" aria-hidden="true"></div>
+        <h3 id="bankbot-title">BankBot</h3>
+        <ul class="sheet__facts">
+          <li>A coordinator routes each request to one of 3 specialist agents.</li>
+          <li>A person confirms before anything is written.</li>
+          <li>JWT login.</li>
+          <li>Its 7 bank tools are also served from an MCP server.</li>
+        </ul>
+        <ul class="sheet__tech" aria-label="Tech"><li>FastAPI</li><li>LangGraph</li><li>Ollama</li><li>SQLite</li><li>MCP</li></ul>
+        <a class="code button frame" href="https://github.com/nivalkar-kaushik/bank-bot" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for BankBot (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="projects-dialog" id="kafka" aria-labelledby="kafka-title">
+    <div class="sheet frame">
+      <button class="close frame" type="button" aria-label="Close" data-close><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="sheet__scroll">
+        <div class="art" data-art="kafka" aria-hidden="true"></div>
+        <h3 id="kafka-title">Kafka Order Pipeline</h3>
+        <ul class="sheet__facts">
+          <li>Cut API response time from 200 ms to 4 ms.</li>
+          <li>Measured 3x throughput with 3 consumers.</li>
+          <li>At-least-once delivery.</li>
+          <li>Live scaling dashboard.</li>
+        </ul>
+        <ul class="sheet__tech" aria-label="Tech"><li>FastAPI</li><li>Kafka (aiokafka)</li></ul>
+        <a class="code button frame" href="https://github.com/nivalkar-kaushik/kafka-orders-lab" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for Kafka Order Pipeline (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="projects-dialog" id="shortener" aria-labelledby="shortener-title">
+    <div class="sheet frame">
+      <button class="close frame" type="button" aria-label="Close" data-close><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="sheet__scroll">
+        <div class="art" data-art="link" aria-hidden="true"></div>
+        <h3 id="shortener-title">Smart URL Shortener</h3>
+        <ul class="sheet__facts">
+          <li>Short links with analytics.</li>
+          <li>Email OTP verification.</li>
+          <li>Password-protected and expiring links.</li>
+          <li>Rate limiting.</li>
+        </ul>
+        <ul class="sheet__tech" aria-label="Tech"><li>Django</li><li>Docker</li></ul>
+        <a class="code button frame" href="https://github.com/nivalkar-kaushik/tiny_url" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for Smart URL Shortener (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="projects-dialog" id="farming" aria-labelledby="farming-title">
+    <div class="sheet frame">
+      <button class="close frame" type="button" aria-label="Close" data-close><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="sheet__scroll">
+        <div class="art" data-art="farm" aria-hidden="true"></div>
+        <h3 id="farming-title">Smart Farming System</h3>
+        <ul class="sheet__facts">
+          <li>ML and IoT for crop recommendation, disease prediction and field monitoring.</li>
+          <li>Used through a mobile web app.</li>
+        </ul>
+        <ul class="sheet__tech" aria-label="Tech"><li>Python</li><li>Machine learning</li><li>IoT</li></ul>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editor, system and test leftovers
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.log
+.playwright-mcp/
+node_modules/
+
+# Working plans stay out of the repository
+plans/
+*.plan.md
+
+# Sample resume. Remove this line once the real PDF is in place
+assets/cv/cv.pdf

@@ -1,0 +1,146 @@
+/*
+ * Night level for the contact links, exactly one screen tall. Sizes in art pixels are multiplied by --px.
+ * js/contact.js reads --px, --ground and --playable.
+ *
+ * The sign, frames and stars come from projects.css, the bottom strip from skills.css, the rest from hero.css.
+ * The character is 24 tall and jumps 62: keep --clear between 28 and 80. --finish is the room for the
+ * steps, flagpole and castle, whose positions are in js/contact.js.
+ */
+.contact {
+  --px: 3;
+  --ground: 14;
+  --clear: 42;
+  --finish: 212;
+  --playable: 1;
+  --step: 3px;
+  --floor: calc(var(--ground) * var(--px) * 1px);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  font-family: "Jersey 20", ui-monospace, monospace;
+  font-weight: 400;
+  background: #141a55;
+}
+
+/* ---------- Contact blocks ---------- */
+
+.reach {
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--finish) * var(--px) * 1px);
+  bottom: calc((var(--ground) + var(--clear)) * var(--px) * 1px);
+  left: calc(16px * var(--px));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(8px * var(--px));
+  list-style: none;
+}
+
+.reach li { container-type: inline-size; }
+
+.reach__block {
+  --stud: linear-gradient(var(--gold-deep), var(--gold-deep));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: clamp(72px, calc(27px * var(--px)), 108px);
+  color: #3a1c00;
+  white-space: nowrap;
+  background:
+    var(--stud) left 5px top 5px / 5px 5px no-repeat,
+    var(--stud) right 5px top 5px / 5px 5px no-repeat,
+    var(--stud) left 5px bottom 8px / 5px 5px no-repeat,
+    var(--stud) right 5px bottom 8px / 5px 5px no-repeat,
+    var(--gold);
+  border: 3px solid #1c0d02;
+  box-shadow: inset 0 3px 0 #fff0a8, inset 0 -5px 0 #e89a12;
+}
+
+.reach__block:hover { background-color: #ffe07a; }
+
+.reach__name {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: clamp(1.5rem, 13cqw, 2.5rem);
+  line-height: 1;
+}
+
+.reach__name svg { width: .8em; height: .8em; }
+.reach__address { font-size: clamp(.875rem, 8cqw, 1.625rem); line-height: 1; }
+
+/* ---------- Message over the blocks ---------- */
+
+.notice {
+  position: absolute;
+  z-index: 3;
+  bottom: calc((var(--ground) + var(--clear) + 38) * var(--px) * 1px);
+  left: calc(16px * var(--px));
+  padding: 8px 16px 10px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.notice:empty { display: none; }
+
+/* ---------- Bottom strip ---------- */
+
+.contact .floor { height: var(--floor); padding-inline: 12px; white-space: nowrap; }
+.contact .floor__hint { padding-block: 1px; background: var(--ink); }
+.contact .floor__back { padding-block: 1px; }
+.contact .floor kbd:not(:first-child, :nth-child(2)) { margin-left: 8px; }
+
+/* ---------- Wide-screen sizes ---------- */
+
+@media (min-width: 1500px) and (min-height: 860px) {
+  .contact { --step: 4px; }
+  .contact .sign { --star-scale: 3; }
+}
+
+@media (min-width: 1900px) and (min-height: 1060px) {
+  .contact { --px: 4; --ground: 12; }
+}
+
+@media (max-height: 785px), (max-width: 1180px) {
+  .contact { --px: 2; --ground: 19; }
+}
+
+@media (max-height: 720px) {
+  .contact { --step: 2px; }
+}
+
+/* Room for the on-screen buttons */
+@media (pointer: coarse) {
+  .contact { --ground: 28; }
+}
+
+@media (pointer: coarse) and (max-height: 785px), (pointer: coarse) and (max-width: 1180px) {
+  .contact { --ground: 42; }
+}
+
+/* ---------- Phones and small tablets: the links are a column to tap ---------- */
+
+@media (max-width: 999px) {
+  .contact { --px: 2; --ground: 22; --playable: 0; --step: 2px; min-height: 600px; }
+  .contact .heading { inset-block-start: 24px; gap: 6px; }
+  .contact .sign { font-size: clamp(1.5rem, 7.4vw, 3.5rem); --star-scale: 1.5; }
+  .contact .heading__sub { font-size: clamp(1.125rem, 5vw, 1.75rem); }
+  .contact .heading__sub::after { display: none; }
+  .reach {
+    inset: 150px 20px auto;
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+    gap: 14px;
+  }
+  .reach__name { font-size: 1.75rem; }
+  .reach__address { font-size: 1.25rem; }
+  .notice { inset: auto auto calc(var(--floor) + 12px) 50%; translate: -50% 0; white-space: nowrap; }
+  .contact .pad { display: none; }
+}
