@@ -305,6 +305,12 @@ kbd {
 
 /* ---------- Smaller screens ---------- */
 
+/* Below 1000px the page links take their own line under the brand and buttons */
+@media (max-width: 999px) {
+  .nav { flex-wrap: wrap; row-gap: 8px; }
+  .nav__links { order: 3; width: 100%; justify-content: space-between; }
+}
+
 @media (max-width: 900px) {
   .status { display: none; }
   .nav { gap: 12px; }
@@ -316,7 +322,7 @@ kbd {
   .nav { flex-wrap: wrap; gap: 8px 16px; padding-block: 12px; font-size: 1rem; }
   .brand { font-size: 1.125rem; }
   .brand img { width: 28px; height: 28px; }
-  .nav__links { order: 3; width: 100%; justify-content: space-between; gap: 0; }
+  .nav__links { gap: 0; }
   .talk { padding: 8px 14px; }
   .tags svg { width: 18px; height: 18px; }
   .tags li { font-size: .9375rem; padding: 5px 9px; }

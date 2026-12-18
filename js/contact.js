@@ -16,6 +16,7 @@
   const section = document.querySelector("[data-contact]");
   const links = [...section.querySelectorAll("[data-reach]")];
   const notice = section.querySelector("[data-notice]");
+  const mailStrip = section.querySelector(".mail");
 
   const LEDGE_H = 30;
   const CLIFF_H = 40;
@@ -50,7 +51,9 @@
     const playable = read("--playable") === 1;
     // The castle shrinks on short worlds so it stays under the sign's level
     const cliffY = groundY - CLIFF_H;
-    const scale = Math.max(.5, Math.min(1, (cliffY - 26) / night.CASTLE_H));
+    // On phones the links stack down the screen, so the castle also stays below the address strip
+    const room = playable ? cliffY - 26 : cliffY - (measure(mailStrip).y + measure(mailStrip).h) - 6;
+    const scale = Math.max(playable ? .5 : .3, Math.min(1, room / night.CASTLE_H));
     const castleW = Math.round(night.CASTLE_W * scale);
     const castleX = width - castleW - 8;
     const cliff = { x: castleX - 10, y: cliffY };

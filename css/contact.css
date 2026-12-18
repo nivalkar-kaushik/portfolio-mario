@@ -284,8 +284,8 @@
   .reach__address { display: none; }
   .mail { top: 506px; left: 50%; font-size: 1.125rem; }
   .notice { inset: auto auto calc(var(--floor) + 12px) 50%; translate: -50% 0; white-space: nowrap; }
-  .contact .floor { justify-content: center; }
+  .contact .floor { justify-content: center; gap: 12px; }
   .contact .floor__hint { display: none; }
-  .banner { position: static; translate: none; margin-block-start: 0; font-size: 1.125rem; }
+  .banner { position: relative; left: auto; translate: none; margin-block-start: 0; padding-inline: 1.3em; font-size: 1.125rem; }
   .contact .pad { display: none; }
 }
