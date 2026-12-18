@@ -1,18 +1,23 @@
 /*
  * Night level for the contact links, exactly one screen tall. Sizes in art pixels are multiplied by --px.
- * js/contact.js reads --px, --ground and --playable.
+ * js/contact.js reads --px, --ground and --playable, and writes --start and --finish from its layout.
  *
  * The sign, frames and stars come from projects.css, the bottom strip from skills.css, the rest from hero.css.
- * The character is 24 tall and jumps 62: keep --clear between 28 and 80. --finish is the room for the
- * steps, flagpole and castle, whose positions are in js/contact.js.
+ * The character is 24 tall and jumps 62: keep --clear between 28 and 80. --start is the ledge on the left
+ * and --finish the steps, cliff and castle on the right; the blocks sit between them.
+ * --mid is the centre of the bubble, blocks and address strip: the middle of the screen when the blocks fit there.
+ * --px grows with the screen, so the scene looks zoomed in rather than spread out.
  */
 .contact {
   --px: 3;
-  --ground: 14;
-  --clear: 42;
-  --finish: 212;
+  --ground: 16;
+  --clear: 40;
+  --finish: 190;
+  --start: 84;
+  --mid: 400;
   --playable: 1;
   --step: 3px;
+  --block-h: clamp(84px, calc(26px * var(--px)), 156px);
   --floor: calc(var(--ground) * var(--px) * 1px);
   position: relative;
   height: 100vh;
@@ -21,65 +26,173 @@
   overflow: hidden;
   font-family: "Jersey 20", ui-monospace, monospace;
   font-weight: 400;
-  background: #141a55;
+  background: #0f1862;
 }
 
-/* ---------- Contact blocks ---------- */
+/* ---------- Sign: gold title on wood, vines on the corners, a plank under it ---------- */
+
+.contact .sign { padding-inline: 1.3em; }
+.contact .sign h2 { color: var(--gold); text-shadow:
+  .045em 0 0 #2b1204, -.045em 0 0 #2b1204, 0 -.045em 0 #2b1204,
+  .045em .045em 0 #2b1204, -.045em .045em 0 #2b1204, 0 .1em 0 #2b1204, 0 .14em 0 #b86a00; }
+
+.vine {
+  position: absolute;
+  z-index: 2;
+  top: -22%;
+  width: calc(20px * var(--step-scale, 2.5));
+  height: calc(30px * var(--step-scale, 2.5));
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.vine--start { left: -3%; }
+.vine--end { right: -3%; scale: -1 1; }
+
+.contact .heading__sub {
+  --frame: var(--frame-wood);
+  text-transform: none;
+  letter-spacing: .02em;
+  text-shadow: 0 2px 0 #2b1204;
+}
+
+.contact .heading__sub::after { display: none; }
+
+/* ---------- Speech bubble over the blocks ---------- */
+
+.bubble {
+  --frame: var(--frame-plaque);
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--mid) * var(--px) * 1px);
+  bottom: calc((var(--ground) + var(--clear)) * var(--px) * 1px + var(--block-h) + 26px);
+  translate: -50% 0;
+  width: max-content;
+  max-width: 19em;
+  padding: .45em 1.1em .55em;
+  font-size: clamp(1.125rem, min(1.7vw, 3vh), 1.875rem);
+  line-height: 1.1;
+  text-align: center;
+  color: #3a1c00;
+  text-wrap: balance;
+}
+
+/* Tail pointing down at the blocks */
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - var(--step));
+  left: 50%;
+  width: calc(10 * var(--step));
+  height: calc(6 * var(--step));
+  translate: -50% 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1c00' d='M0 0h10v1H9v1H8v1H7v1H6v1H5v1H4V5H3V4H2V3H1V2H0z'/%3E%3Cpath fill='%23fbe3ae' d='M1 0h8v1H8v1H7v1H6v1H5v1H4V4H3V3H2V2H1z'/%3E%3Cpath fill='%23d9a95f' d='M7 1h1v1H7v1H6v1H5V3h1V2h1z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* ---------- Contact blocks: mossy stone with studs ---------- */
 
 .reach {
   position: absolute;
   z-index: 1;
-  right: calc(var(--finish) * var(--px) * 1px);
   bottom: calc((var(--ground) + var(--clear)) * var(--px) * 1px);
-  left: calc(16px * var(--px));
+  left: calc(var(--mid) * var(--px) * 1px);
+  translate: -50% 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(8px * var(--px));
+  grid-template-columns: repeat(3, calc(28px * var(--px)));
+  gap: calc(4px * var(--px));
   list-style: none;
 }
 
 .reach li { container-type: inline-size; }
 
 .reach__block {
-  --stud: linear-gradient(var(--gold-deep), var(--gold-deep));
+  --stud: radial-gradient(circle at 40% 35%, #e3e1da 0 25%, #6b6a66 30% 55%, #2a2926 60%);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: clamp(72px, calc(27px * var(--px)), 108px);
-  color: #3a1c00;
+  height: var(--block-h);
+  padding-top: 6px;
+  color: #26241f;
   white-space: nowrap;
+  text-decoration: none;
   background:
-    var(--stud) left 5px top 5px / 5px 5px no-repeat,
-    var(--stud) right 5px top 5px / 5px 5px no-repeat,
-    var(--stud) left 5px bottom 8px / 5px 5px no-repeat,
-    var(--stud) right 5px bottom 8px / 5px 5px no-repeat,
-    var(--gold);
-  border: 3px solid #1c0d02;
-  box-shadow: inset 0 3px 0 #fff0a8, inset 0 -5px 0 #e89a12;
+    var(--stud) left 6px top 10px / 9px 9px no-repeat,
+    var(--stud) right 6px top 10px / 9px 9px no-repeat,
+    var(--stud) left 6px bottom 8px / 9px 9px no-repeat,
+    var(--stud) right 6px bottom 8px / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent 32%, #8d8a83 32% 33%, transparent 33% 66%, #8d8a83 66% 67%, transparent 67%) 0 55% / 100% 3px no-repeat,
+    #b4b1a8;
+  border: 3px solid #1d1c19;
+  box-shadow: inset 4px 4px 0 #d8d5cc, inset -4px -5px 0 #7c7972, 0 4px 0 #1d1c19;
 }
 
-.reach__block:hover { background-color: #ffe07a; }
+/* Moss over the top edge */
+.reach__block::before {
+  content: "";
+  position: absolute;
+  inset: -6px -5px auto;
+  height: 12px;
+  background:
+    radial-gradient(circle at 50% 100%, #3fa64a 0 60%, transparent 62%) 0 0 / 14px 12px repeat-x,
+    linear-gradient(#1f6a2c, #1f6a2c) 0 100% / 100% 3px no-repeat;
+  clip-path: polygon(0 40%, 100% 40%, 100% 100%, 0 100%);
+}
 
-.reach__name {
+.reach__block:hover { background-color: #c9c6bd; }
+.reach__block:focus-visible { outline: 4px solid var(--gold); outline-offset: 4px; }
+
+.reach__icon { width: clamp(28px, 34cqw, 64px); height: auto; image-rendering: pixelated; }
+
+.reach__name { font-size: clamp(1.25rem, 15cqw, 2.5rem); line-height: 1; }
+.reach__address { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Address strip under the blocks ---------- */
+
+.mail {
+  --frame: var(--frame-plaque);
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - (var(--ground) + var(--clear)) * var(--px) * 1px + 18px);
+  left: calc(var(--mid) * var(--px) * 1px);
+  translate: -50% 0;
   display: flex;
   align-items: center;
-  gap: .4em;
-  font-size: clamp(1.5rem, 13cqw, 2.5rem);
+  gap: .6em;
+  padding: .2em .35em .2em .9em;
+  font-size: clamp(1.125rem, min(1.5vw, 2.7vh), 1.75rem);
   line-height: 1;
+  color: #3a1c00;
+  white-space: nowrap;
 }
 
-.reach__name svg { width: .8em; height: .8em; }
-.reach__address { font-size: clamp(.875rem, 8cqw, 1.625rem); line-height: 1; }
+.mail__address { user-select: all; }
+
+.mail__copy {
+  padding: .15em .6em .25em;
+  font: inherit;
+  color: #fff;
+  text-shadow: 0 2px 0 #1d3f00;
+  cursor: pointer;
+  background: #3fa64a;
+  border: 3px solid #1d1c19;
+  box-shadow: inset 3px 3px 0 #7fd36b, inset -3px -3px 0 #1f6a2c;
+}
+
+.mail__copy:hover { background: #4fbb59; }
+.mail__copy:active { box-shadow: inset -3px -3px 0 #7fd36b, inset 3px 3px 0 #1f6a2c; }
+.mail__copy:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
 
 /* ---------- Message over the blocks ---------- */
 
 .notice {
   position: absolute;
   z-index: 3;
-  bottom: calc((var(--ground) + var(--clear) + 38) * var(--px) * 1px);
-  left: calc(16px * var(--px));
+  bottom: calc((var(--ground) + var(--clear)) * var(--px) * 1px + var(--block-h) + 26px);
+  left: calc(var(--start) * var(--px) * 1px);
   padding: 8px 16px 10px;
   font-size: 1.5rem;
   line-height: 1;
@@ -90,57 +203,89 @@
 
 .notice:empty { display: none; }
 
-/* ---------- Bottom strip ---------- */
+/* ---------- Bottom strip with the banner in the middle ---------- */
 
-.contact .floor { height: var(--floor); padding-inline: 12px; white-space: nowrap; }
+.contact .floor { height: var(--floor); padding-inline: 12px; white-space: nowrap; gap: 20px; }
 .contact .floor__hint { padding-block: 1px; background: var(--ink); }
 .contact .floor__back { padding-block: 1px; }
 .contact .floor kbd:not(:first-child, :nth-child(2)) { margin-left: 8px; }
 
-/* ---------- Wide-screen sizes ---------- */
-
-@media (min-width: 1500px) and (min-height: 860px) {
-  .contact { --step: 4px; }
-  .contact .sign { --star-scale: 3; }
+.banner {
+  --frame: var(--frame-wood);
+  --star: calc(27px * 1.1);
+  margin-block-start: calc(var(--floor) * -.55);
+  padding: .15em 1.6em .25em;
+  font-size: clamp(1.25rem, min(1.8vw, 3.2vh), 2rem);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 0 #2b1204;
 }
 
-@media (min-width: 1900px) and (min-height: 1060px) {
-  .contact { --px: 4; --ground: 12; }
-}
+.banner .star { width: var(--star); height: var(--star); }
+.banner .star--start { right: auto; left: calc(var(--star) * -.15); }
+.banner .star--end { left: auto; right: calc(var(--star) * -.15); }
 
-@media (max-height: 785px), (max-width: 1180px) {
-  .contact { --px: 2; --ground: 19; }
-}
+/* Hint on the left, banner in the middle, back link on the right */
+.contact .floor { justify-content: space-between; }
+.banner { position: absolute; left: 50%; translate: -50% 0; }
+
+/* ---------- Zoom: bigger art pixels on bigger screens, keeping the world at least 280 x 160 ---------- */
 
 @media (max-height: 720px) {
   .contact { --step: 2px; }
+  .vine { --step-scale: 2; }
+}
+
+@media (min-width: 1120px) and (min-height: 640px) {
+  .contact { --px: 4; }
+}
+
+@media (min-width: 1400px) and (min-height: 800px) {
+  .contact { --px: 5; }
+}
+
+@media (min-width: 1500px) and (min-height: 860px) {
+  .contact { --step: 4px; }
+  .vine { --step-scale: 3; }
+}
+
+@media (min-width: 1680px) and (min-height: 960px) {
+  .contact { --px: 6; }
+}
+
+@media (min-width: 1960px) and (min-height: 1120px) {
+  .contact { --px: 7; }
 }
 
 /* Room for the on-screen buttons */
 @media (pointer: coarse) {
-  .contact { --ground: 28; }
-}
-
-@media (pointer: coarse) and (max-height: 785px), (pointer: coarse) and (max-width: 1180px) {
-  .contact { --ground: 42; }
+  .contact { --ground: 24; }
 }
 
 /* ---------- Phones and small tablets: the links are a column to tap ---------- */
 
 @media (max-width: 999px) {
-  .contact { --px: 2; --ground: 22; --playable: 0; --step: 2px; min-height: 600px; }
+  .contact { --px: 2; --ground: 22; --playable: 0; --step: 2px; --block-h: 84px; min-height: 720px; }
   .contact .heading { inset-block-start: 24px; gap: 6px; }
-  .contact .sign { font-size: clamp(1.5rem, 7.4vw, 3.5rem); --star-scale: 1.5; }
-  .contact .heading__sub { font-size: clamp(1.125rem, 5vw, 1.75rem); }
-  .contact .heading__sub::after { display: none; }
+  .contact .sign { font-size: clamp(1.75rem, 8vw, 3.5rem); }
+  .contact .heading__sub { font-size: clamp(1rem, 4.4vw, 1.5rem); }
+  .vine { --step-scale: 1; }
+  .bubble { inset: 150px auto auto 50%; width: min(90%, 420px); font-size: 1.125rem; }
   .reach {
-    inset: 150px 20px auto;
+    inset: 260px 20px auto;
+    translate: none;
     grid-template-columns: minmax(0, 420px);
     justify-content: center;
-    gap: 14px;
+    gap: 18px;
   }
+  .reach__block { flex-direction: row; gap: 12px; height: 64px; padding-top: 0; }
+  .reach__icon { width: 32px; }
   .reach__name { font-size: 1.75rem; }
-  .reach__address { font-size: 1.25rem; }
+  .reach__address { display: none; }
+  .mail { top: 506px; left: 50%; font-size: 1.125rem; }
   .notice { inset: auto auto calc(var(--floor) + 12px) 50%; translate: -50% 0; white-space: nowrap; }
+  .contact .floor { justify-content: center; }
+  .contact .floor__hint { display: none; }
+  .banner { position: static; translate: none; margin-block-start: 0; font-size: 1.125rem; }
   .contact .pad { display: none; }
 }

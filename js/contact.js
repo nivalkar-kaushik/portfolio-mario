@@ -1,8 +1,9 @@
 /*
  * World 1-4: contact, the last level. The three links are solid blocks that open only by click, tap or Enter, never by a jump.
- * Touching the flagpole starts the finish: slide down while the flag goes up, walk into the castle,
- * fireworks. It ends with "contact:warp" on document, and "projects:warp" from js/projects.js brings the character in.
- * Below 1000px wide the links are a plain column and the character only stands by the castle.
+ * The character starts on a ledge on the left. Golden steps lead up a cliff to the castle; walking into the
+ * door starts the finish: thumbs up, walk in, fireworks. It ends with "contact:warp" on
+ * document, and "projects:warp" from js/projects.js brings the character in.
+ * Below 1000px wide the links are a plain column and the character only stands by the steps.
  */
 (() => {
   "use strict";
@@ -10,22 +11,23 @@
   const sprites = window.PixelSprites;
   const night = window.PixelNight;
   const { TILE } = window.PixelScenery;
-  const { createStage, drawArrow, reducedMotion } = window.PixelEngine;
+  const { createStage, drawArrow, bumpElement, reducedMotion } = window.PixelEngine;
 
   const section = document.querySelector("[data-contact]");
   const links = [...section.querySelectorAll("[data-reach]")];
   const notice = section.querySelector("[data-notice]");
 
-  const POLE_H = 132;
-  const FLAG_H = 14;
-  const SLIDE_SPEED = 85;
+  const LEDGE_H = 30;
+  const CLIFF_H = 40;
+  const STEP_RISES = [13, 26];
+  const STEP_W = 12;
+  const ROW_HALF = 46; // half the width of the 3 blocks and their gaps, from .reach in contact.css
   const WALK_SPEED = 62;
   const FIREWORK_GAP = .45;
   const FIREWORK_COLORS = ["#ffd75e", "#ff6f91", "#7ce0ff", "#9dffb0", "#ffffff"];
 
   let world = null;
   let finish = null;   // { phase, time, shots, burst } while the character is out of the visitor's hands
-  let raised = 0;      // height of the flag, 0 to 1
   let finished = false;
 
   const stage = createStage({
@@ -35,7 +37,7 @@
     watch: links,
     threshold: .5,
     build,
-    hit() {}, // a jump into a block stops there and does nothing else
+    hit,
     tick,
     paintBack,
     paintFront,
@@ -46,69 +48,100 @@
 
   function build({ width, height, groundY }, { read, measure }) {
     const playable = read("--playable") === 1;
-    const castleX = width - night.CASTLE_W - 4;
-    const pole = { x: castleX - 32, top: groundY - POLE_H, base: groundY };
-    const steps = playable ? [1, 2, 3].map((rise, i) => ({
-      x: pole.x - 26 - (3 - i) * TILE, y: groundY - rise * TILE, w: TILE, h: rise * TILE,
-    })) : [];
+    // The castle shrinks on short worlds so it stays under the sign's level
+    const cliffY = groundY - CLIFF_H;
+    const scale = Math.max(.5, Math.min(1, (cliffY - 26) / night.CASTLE_H));
+    const castleW = Math.round(night.CASTLE_W * scale);
+    const castleX = width - castleW - 8;
+    const cliff = { x: castleX - 10, y: cliffY };
+    cliff.w = width - cliff.x;
+    const stepsX = cliff.x - STEP_RISES.length * STEP_W;
+    const steps = STEP_RISES.map((rise, i) => ({ x: stepsX + i * STEP_W, y: groundY - rise, w: STEP_W, h: rise }));
+    const ledge = { x: 0, y: groundY - LEDGE_H, w: Math.max(52, Math.min(90, Math.round(width * .2))) };
 
-    world = { width, height, groundY, castleX, doorX: castleX + night.DOOR, pole, steps };
+    // The contact blocks sit under the sign, in the middle of the screen, and never over the ledge or steps
+    const start = ledge.w + 6;
+    const finish = width - stepsX + 4;
+    const mid = Math.max(start + ROW_HALF, Math.min(width / 2, width - finish - ROW_HALF));
+    section.style.setProperty("--start", start);
+    section.style.setProperty("--finish", finish);
+    section.style.setProperty("--mid", Math.round(mid));
+
+    // A row of bricks with a "?" block over the ledge, low enough to hit with a jump from it
+    const rowY = ledge.y - 80;
+    const blocks = playable
+      ? [0, 1, 2].map((i) => ({ x: i * TILE, y: rowY, w: TILE, h: TILE, question: i === 2, used: false, bump: 0 }))
+      : [];
+    const coins = [
+      { x: Math.round(width * .2), y: Math.round(groundY * .28) },
+      { x: Math.round(width * .235), y: Math.round(groundY * .5) },
+      { x: Math.round(width * .72), y: Math.round(groundY * .42) },
+    ];
+
+    world = {
+      width, height, groundY, ledge, steps, cliff, castleX, scale, doorX: castleX + Math.round(night.DOOR * scale),
+      blocks, coins, decor: playable,
+    };
     world.still = night.paintStill(world);
 
     stage.playable = playable;
     stage.solids = [
       { x: -TILE, y: groundY, w: width + TILE * 2, h: height },
+      { x: ledge.x - TILE, y: ledge.y, w: ledge.w + TILE, h: LEDGE_H },
       ...steps,
+      { x: cliff.x, y: cliff.y, w: cliff.w + TILE, h: CLIFF_H },
+      ...blocks,
       ...(playable ? links.map(measure) : []),
     ];
     // A resize during the finish gives the character back to the visitor
     restart();
-    player.x = playable ? 14 : Math.max(4, pole.x - 30);
+    if (!playable) {
+      player.x = Math.max(4, stepsX - 20);
+      player.y = groundY - player.h;
+    }
   }
 
   function restart() {
     finish = null;
-    raised = 0;
     stage.frozen = false;
     player.warp = null;
     player.pose = null;
     player.facing = 1;
     player.vx = player.vy = 0;
     player.x = 14;
-    player.y = world.groundY - player.h;
+    player.y = world.ledge.y - player.h;
     player.grounded = true;
+  }
+
+  /* ---------- Blocks over the ledge ---------- */
+
+  function hit(solid) {
+    const block = world.blocks.find((b) => b === solid);
+    if (!block) return; // a jump into a contact block stops there and does nothing else
+    block.bump = 4;
+    if (block.question && !block.used) {
+      block.used = true;
+      stage.popCoin(block);
+    }
   }
 
   /* ---------- Finish ---------- */
 
-  function grabPole() {
-    const { pole } = world;
+  function reachDoor() {
     finished = true;
     say("Thanks for playing!");
     player.vx = player.vy = 0;
     player.facing = 1;
-    player.grounded = true;
-    player.x = pole.x - player.w;
     if (reducedMotion.matches) {
-      raised = 1;
-      player.y = pole.base - player.h;
       player.pose = sprites.thumb;
       finish = { phase: "still" };
       return;
     }
-    const height = Math.max(0, (pole.base - player.y - player.h) / (POLE_H - player.h));
     stage.frozen = true;
-    player.pose = sprites.jump;
-    finish = { phase: "slide", time: 0, shots: 3 + Math.round(Math.min(1, height) * 4), burst: 0 };
+    finish = { phase: "cheer", time: 0, shots: 6, burst: 0 };
   }
 
   const PHASES = {
-    slide(dt) {
-      const floor = world.pole.base - player.h;
-      player.y = Math.min(floor, player.y + SLIDE_SPEED * dt);
-      raised = Math.min(1, raised + dt / .9);
-      if (player.y === floor && raised === 1) next("cheer");
-    },
     cheer() {
       player.pose = sprites.thumb;
       if (finish.time > .7) next("walk");
@@ -121,15 +154,15 @@
       if (player.x + player.w / 2 < world.doorX) return;
       player.vx = 0;
       // Out of sight, the way a player inside a pipe is
-      player.warp = { pipe: { x: player.x, y: world.groundY, w: player.w, h: 0 }, phase: "inside", depth: 1 };
+      player.warp = { pipe: { x: player.x, y: world.cliff.y, w: player.w, h: 0 }, phase: "inside", depth: 1 };
       next("fireworks");
     },
     fireworks() {
-      if (finish.burst < finish.shots && finish.time > finish.burst * FIREWORK_GAP) {
+      if (finish.burst < finish.shots && finish.time > .5 + finish.burst * FIREWORK_GAP) {
         firework(finish.burst);
         finish.burst += 1;
       }
-      if (finish.time > finish.shots * FIREWORK_GAP + 1.4) {
+      if (finish.time > .5 + finish.shots * FIREWORK_GAP + 1.4) {
         restart();
         document.dispatchEvent(new CustomEvent("contact:warp"));
       }
@@ -158,11 +191,15 @@
   }
 
   function tick(dt) {
+    for (const block of world.blocks) block.bump = Math.max(0, block.bump - dt * 40);
     if (finish) {
       finish.time += dt;
       PHASES[finish.phase]?.(dt);
-    } else if (stage.playable && !player.warp && player.x + player.w >= world.pole.x && player.x < world.pole.x + 6) {
-      grabPole();
+    } else if (
+      stage.playable && !player.warp && player.grounded
+      && player.y + player.h <= world.cliff.y + 1 && player.x + player.w / 2 >= world.doorX - 14
+    ) {
+      reachDoor();
     }
   }
 
@@ -183,12 +220,34 @@
   for (const link of links) {
     // Many computers have no mail app set up, so the address is copied as well
     link.addEventListener("click", () => {
+      bumpElement(link, 6);
       if (!link.dataset.copy) return;
       navigator.clipboard?.writeText(link.dataset.copy).then(() => say("Email address copied"), () => {});
     });
   }
 
-  for (const link of section.querySelectorAll("a")) {
+  // The address under the blocks, with a button that copies it
+  const mail = section.querySelector("[data-mail]");
+  const copyButton = section.querySelector("[data-copy-mail]");
+  let copyTimer = 0;
+  copyButton.addEventListener("click", () => {
+    bumpElement(copyButton, 3);
+    const copied = navigator.clipboard
+      ? navigator.clipboard.writeText(mail.textContent.trim())
+      : Promise.reject(new Error("no clipboard"));
+    copied.then(() => {
+      copyButton.textContent = "Copied!";
+      say("Email address copied");
+    }, () => {
+      // Without clipboard access, select the address so Ctrl+C copies it
+      getSelection().selectAllChildren(mail);
+      copyButton.textContent = "Press Ctrl+C";
+    });
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyButton.textContent = "Copy"; }, 2000);
+  });
+
+  for (const link of section.querySelectorAll("a, button")) {
     link.addEventListener("keydown", (event) => { if (event.code === "Space") event.stopPropagation(); });
     link.addEventListener("click", (event) => { if (event.detail > 0) link.blur(); });
   }
@@ -196,20 +255,35 @@
   /* ---------- Drawing ---------- */
 
   section.querySelectorAll("[data-star]").forEach(window.PixelArt.paintStar);
+  section.querySelectorAll("[data-vine]").forEach(paintVine);
+
+  /* Leaves hanging off a corner of the sign; a vine marked "end" is mirrored in CSS */
+  function paintVine(canvas) {
+    canvas.width = 20;
+    canvas.height = 30;
+    const ctx = canvas.getContext("2d");
+    const leaf = (x, y, flip) => {
+      ctx.fillStyle = "#14431f";
+      ctx.fillRect(x - 1, y - 1, 6, 5);
+      ctx.fillStyle = "#3fa64a";
+      ctx.fillRect(x, y, 4, 3);
+      ctx.fillStyle = "#8be36a";
+      ctx.fillRect(flip ? x + 2 : x, y, 2, 1);
+    };
+    ctx.fillStyle = "#1f6a2c";
+    for (let y = 2; y < 28; y++) ctx.fillRect(8 + Math.round(Math.sin(y * .45) * 2), y, 2, 1);
+    [[2, 1, 0], [11, 3, 1], [3, 9, 0], [12, 13, 1], [4, 18, 0], [11, 23, 1]].forEach(([x, y, flip]) => leaf(x, y, flip));
+  }
 
   function paintBack(ctx) {
     const time = reducedMotion.matches ? 0 : stage.clock;
-    const { pole } = world;
     ctx.drawImage(world.still, 0, 0);
     night.paintMoving(ctx, world, time);
-    night.paintPole(ctx, pole);
-    const low = pole.base - 12 - FLAG_H;
-    night.paintFlag(ctx, pole.x, Math.round(low + (pole.top + 4 - low) * raised), time);
   }
 
   function paintFront(ctx) {
     if (!stage.playable || finished) return;
     const bob = reducedMotion.matches ? 0 : Math.round(Math.sin(stage.clock * 5));
-    drawArrow(ctx, world.pole.x, world.pole.top - 23 - bob, true);
+    drawArrow(ctx, world.doorX, world.cliff.y - Math.round(33 * world.scale) - 14 - bob, true);
   }
 })();

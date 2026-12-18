@@ -15,6 +15,11 @@
   const JUMP_CUT = 130;
   const RUN_SPEED = 115;
   const RUN_ACCEL = 620;
+  const POWER_JUMP_SPEED = 400; // peaks at about 88 art pixels
+  const POWER_RUN_SPEED = 165;
+  const POWER_UP_TIME = .9; // the player stands still while changing
+  const POWER_TIME = 15;    // seconds the power-up lasts
+  const POWER_WARNING = 3;  // the look blinks for the last seconds
   const COYOTE_TIME = .08;
   const JUMP_BUFFER = .12;
   const WARP_TIME = .55;
@@ -24,6 +29,9 @@
   const held = { left: false, right: false, jump: false };
   const running = []; // stages on screen, oldest first
   let active = null;  // the newest of them, which gets the keyboard
+  let powerLeft = 0;  // seconds left of the Claude Code power-up, shown in every level
+
+  const isPowered = () => powerLeft > 0;
 
   const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
@@ -66,6 +74,7 @@
    * Options:
    *   root, back, front   section and its two canvases
    *   threshold           share of the section that must be visible for the stage to run
+   *   boost               the power-up also makes the player faster and jump higher here
    *   build(stage, size)  sets stage.solids, stage.pipe and the rest of the world; runs on resize
    *   hit(solid)          the player's head hit a solid
    *   enter()             the player has gone into stage.pipe
@@ -85,10 +94,11 @@
     const player = {
       x: 12, y: 0, w: 10, h: 24, vx: 0, vy: 0,
       facing: 1, grounded: true, coyote: 0, buffer: 0, travel: 0, warp: null, pose: null, inWater: false,
+      changing: 0,
     };
     const stage = {
       player, particles: [], solids: [], pipe: null, width: 0, height: 0, clock: 0,
-      playable: true, water: null, frozen: false, onPipe, warpOut, press, sparkle, popCoin, rebuild,
+      playable: true, water: null, frozen: false, onPipe, warpOut, press, sparkle, popCoin, powerUp, rebuild,
     };
 
     /* ---------- Size ---------- */
@@ -134,7 +144,9 @@
     function updatePlayer(dt) {
       const direction = stage.playable && active === stage ? Number(held.right) - Number(held.left) : 0;
       const change = RUN_ACCEL * dt;
-      player.vx += Math.max(-change, Math.min(change, direction * (player.inWater ? WATER_SPEED : RUN_SPEED) - player.vx));
+      const boosted = isPowered() && options.boost;
+      const speed = player.inWater ? WATER_SPEED : boosted ? POWER_RUN_SPEED : RUN_SPEED;
+      player.vx += Math.max(-change, Math.min(change, direction * speed - player.vx));
       if (direction) {
         player.facing = direction;
         player.pose = null;
@@ -143,7 +155,7 @@
       player.coyote = player.grounded ? COYOTE_TIME : player.coyote - dt;
       player.buffer -= dt;
       if (player.buffer > 0 && player.coyote > 0) {
-        player.vy = -JUMP_SPEED;
+        player.vy = -(boosted ? POWER_JUMP_SPEED : JUMP_SPEED);
         player.buffer = player.coyote = 0;
         player.pose = null;
       }
@@ -211,6 +223,28 @@
       if (player.warp?.phase === "inside") player.warp.phase = "out";
     }
 
+    /* ---------- Power-up ---------- */
+
+    function powerUp() {
+      powerLeft = POWER_TIME;
+      player.changing = reducedMotion.matches ? 0 : POWER_UP_TIME;
+    }
+
+    /* Golden sparks rising off the powered-up player */
+    let sparkTimer = 0;
+    function updatePower(dt) {
+      if (player.changing) player.changing = Math.max(0, player.changing - dt);
+      else if (active === stage) powerLeft = Math.max(0, powerLeft - dt); // two stages can run at once
+      sparkTimer -= dt;
+      if (!isPowered() || player.warp || reducedMotion.matches || sparkTimer > 0) return;
+      sparkTimer = player.changing ? .03 : .14;
+      stage.particles.push({
+        color: Math.random() < .5 ? "#ffd43b" : "#fff3a6",
+        x: player.x - 4 + Math.random() * (player.w + 8), y: player.y + 4 + Math.random() * 18,
+        vx: 0, vy: -35, gravity: -60, life: .5,
+      });
+    }
+
     /* ---------- Particles ---------- */
 
     function sparkle(x, y, color) {
@@ -231,7 +265,8 @@
     function update(dt) {
       stage.clock += dt;
       if (player.warp) updateWarp(dt);
-      else if (!stage.frozen) updatePlayer(dt);
+      else if (!stage.frozen && !player.changing) updatePlayer(dt);
+      updatePower(dt);
       options.tick?.(dt);
       for (const p of stage.particles) {
         p.life -= dt;
@@ -248,8 +283,9 @@
       let art = player.pose ?? sprites.idle;
       if (!player.grounded || warp?.pipe.hanging) art = sprites.jump;
       else if (Math.abs(player.vx) > 8) art = sprites.run[Math.floor(player.travel / 9) % 2];
-      const left = Math.round(player.x) - 4;
-      const top = Math.round(player.y) - 1;
+      // Centred on the player's box with the soles on its lower edge; the hair may reach above the box
+      const left = Math.round(player.x + (player.w - sprites.idle.width) / 2);
+      const top = Math.round(player.y) + player.h + 1 - art.height;
       frontCtx.save();
       if (warp) {
         const mouth = warp.pipe.hanging ? warp.pipe.y + warp.pipe.h : warp.pipe.y + 1;
@@ -262,7 +298,16 @@
         frontCtx.translate(left * 2 + sprites.idle.width, 0);
         frontCtx.scale(-1, 1);
       }
-      frontCtx.drawImage(art, left, top);
+      // The normal and the powered-up look take turns while changing and when the power is running out
+      const runningOut = powerLeft < POWER_WARNING && !reducedMotion.matches;
+      const blink = player.changing || (runningOut ? powerLeft : 0);
+      const strong = isPowered() && Math.floor(blink * 6) % 2 === 0 ? sprites.powered.get(art) : null;
+      if (strong) {
+        const frame = reducedMotion.matches ? 0 : Math.floor(stage.clock * 3) % 2;
+        frontCtx.drawImage(strong.frames[frame], left - strong.left, top - strong.above);
+      } else {
+        frontCtx.drawImage(art, left, top);
+      }
       frontCtx.restore();
     }
 
@@ -411,5 +456,5 @@
     );
   }
 
-  window.PixelEngine = { KEYS, createStage, move, overlaps, drawArrow, bumpElement, reducedMotion };
+  window.PixelEngine = { KEYS, isPowered, createStage, move, overlaps, drawArrow, bumpElement, reducedMotion };
 })();

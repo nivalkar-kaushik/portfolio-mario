@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kaushik Nivalkar | Backend Developer</title>
-  <meta name="description" content="Kaushik Nivalkar is a backend developer in Mumbai working with Python, Django and FastAPI.">
+  <title>Kaushik Nivalkar | Backend Developer, AI-powered apps</title>
+  <meta name="description" content="Kaushik Nivalkar is a backend developer in Mumbai building scalable, AI-powered apps with Python, Django and FastAPI.">
   <meta name="theme-color" content="#1559c7">
   <link rel="icon" href="assets/img/mushroom.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Raise v after changing a file, so browsers drop their saved copy -->
-  <link rel="stylesheet" href="css/hero.css?v=4">
-  <link rel="stylesheet" href="css/skills.css?v=4">
-  <link rel="stylesheet" href="css/projects.css?v=4">
-  <link rel="stylesheet" href="css/contact.css?v=4">
-  <script src="js/sprites.js?v=4" defer></script>
-  <script src="js/scenery.js?v=4" defer></script>
-  <script src="js/engine.js?v=4" defer></script>
-  <script src="js/hero.js?v=4" defer></script>
-  <script src="js/skills.js?v=4" defer></script>
-  <script src="js/projects-art.js?v=4" defer></script>
-  <script src="js/projects-scene.js?v=4" defer></script>
-  <script src="js/projects.js?v=4" defer></script>
-  <script src="js/contact-scene.js?v=4" defer></script>
-  <script src="js/contact.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/hero.css?v=10">
+  <link rel="stylesheet" href="css/skills.css?v=8">
+  <link rel="stylesheet" href="css/projects.css?v=8">
+  <link rel="stylesheet" href="css/contact.css?v=9">
+  <script src="js/sprites.js?v=8" defer></script>
+  <script src="js/scenery.js?v=8" defer></script>
+  <script src="js/engine.js?v=8" defer></script>
+  <script src="js/dragon.js?v=8" defer></script>
+  <script src="js/hero.js?v=9" defer></script>
+  <script src="js/skills.js?v=8" defer></script>
+  <script src="js/projects-art.js?v=8" defer></script>
+  <script src="js/projects-scene.js?v=8" defer></script>
+  <script src="js/projects.js?v=8" defer></script>
+  <script src="js/contact-scene.js?v=9" defer></script>
+  <script src="js/contact.js?v=9" defer></script>
 </head>
 <body>
   <svg width="0" height="0" hidden>
@@ -45,7 +46,15 @@
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a class="talk" href="mailto:nivalkarkaushik@gmail.com?subject=Hello%20Kaushik">Let's Talk</a>
+        <div class="nav__end">
+          <a class="social" href="https://github.com/nivalkar-kaushik" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+          </a>
+          <a class="social" href="https://www.linkedin.com/in/kaushik-nivalkar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+            <svg viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="#0a3d7a" d="M1 0h12v1h1v12h-1v1H1v-1H0V1h1z"/><path fill="#1f7ad8" d="M1 1h12v12H1z"/><path fill="#ffffff" d="M3 3h2v2H3zM3 6h2v5H3zM6 6h2v1h1V6h2v1h1v4h-2V8H8v3H6z"/></svg>
+          </a>
+          <a class="talk" href="mailto:nivalkarkaushik@gmail.com?subject=Hello%20Kaushik">Let's Talk</a>
+        </div>
       </header>
 
       <div class="copy">
@@ -53,7 +62,7 @@
           <span class="copy__hey">Hey, I'm</span>
           <span class="copy__name">Kaushik Nivalkar</span>
         </h1>
-        <p class="copy__role">Backend Developer building scalable things.</p>
+        <p class="copy__role">Backend Developer building scalable, AI-powered things.</p>
         <ul class="tags" aria-label="Main skills">
           <li>
             <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">
@@ -76,29 +85,32 @@
             </svg>
             FastAPI
           </li>
-          <li>+ More</li>
+          <li class="tags__ai">
+            <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#c58cff" d="M5 1h1v3h1v1h3v1H7v1H6v3H5V7H4V6H1V5h3V4h1z"/>
+              <path class="twinkle" fill="#ffffff" d="M5 5h1v1H5z"/>
+              <path class="twinkle" fill="#ffd43b" d="M10 0h1v1h1v1h-1v1h-1V2H9V1h1z"/>
+              <path class="twinkle twinkle--late" fill="#ffd43b" d="M2 9h1v1h1v1H3v1H2v-1H1v-1h1z"/>
+            </svg>
+            AI
+          </li>
+          <li class="tags__more"><a href="#skills">+ More</a></li>
         </ul>
       </div>
 
+      <p class="signpost frame" aria-hidden="true">World 1-1</p>
+
       <p class="status"><span class="status__dot" aria-hidden="true"></span>Available for opportunities</p>
 
-      <!-- The game measures these two links and treats them as solid blocks -->
-      <div class="cta" data-cta>
-        <a class="block block--gold" href="assets/cv/cv.pdf" download="Kaushik-Nivalkar-Resume.pdf" data-resume>
-          <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h2v5h2v1H8v1H7v1H5V7H4V6H3V5h2zM0 8h2v2h8V8h2v4H0z"/></svg>
-          Download Resume
-        </a>
-        <a class="block block--blue" href="#projects" data-work>Explore My Work</a>
-        <p class="toast" role="status" data-toast></p>
-      </div>
+      <p class="toast" role="status" data-toast></p>
 
       <canvas class="layer layer--front" data-layer-front aria-hidden="true"></canvas>
 
       <p class="hint">
-        <kbd>←</kbd><kbd>→</kbd> move <kbd>Space</kbd> jump<span data-pipe-control> <kbd>↓</kbd> enter the pipe</span>. Hit the resume block, then catch the Claude Code mascot.
+        <kbd>←</kbd><kbd>→</kbd> move <kbd>Space</kbd> jump<span data-pipe-control> <kbd>↓</kbd> enter the pipe</span>. <span data-tip>Hit the first ? block, then catch the Claude Code mascot.</span>
       </p>
 
-      <!-- Touch controls duplicate the keyboard; the resume link itself stays the accessible route -->
+      <!-- Touch controls duplicate the keyboard -->
       <div class="pad" data-pad aria-hidden="true">
         <button type="button" tabindex="-1" data-press="left">◀</button>
         <button type="button" tabindex="-1" data-press="right">▶</button>
@@ -296,41 +308,55 @@
       <div class="heading">
         <div class="sign frame">
           <span class="sign__face" aria-hidden="true"></span>
-          <canvas class="star star--start" data-star aria-hidden="true"></canvas>
-          <h2 id="contact-title">Level <span>complete!</span></h2>
-          <canvas class="star star--end" data-star aria-hidden="true"></canvas>
+          <canvas class="vine vine--start" data-vine aria-hidden="true"></canvas>
+          <h2 id="contact-title">Contact</h2>
+          <canvas class="vine vine--end" data-vine aria-hidden="true"></canvas>
         </div>
-        <p class="heading__sub frame">Let's work together</p>
+        <p class="heading__sub frame">Ready for the next adventure?</p>
       </div>
+
+      <p class="bubble frame">Have an interesting backend challenge or opportunity? Let's connect!</p>
 
       <!-- The game measures these links and treats them as solid blocks on wide screens -->
       <ul class="reach">
         <li>
           <a class="reach__block" href="mailto:nivalkarkaushik@gmail.com?subject=Hello%20Kaushik" data-reach data-copy="nivalkarkaushik@gmail.com">
-            <span class="reach__name"><svg viewBox="0 0 12 10" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h12v1h-1v1h-1v1H9v1H8v1H7v1H5V5H4V4H3V3H2V2H1V1H0zM0 3h1v1h1v1h1v1h1v1h4V6h1V5h1V4h1V3h1v7H0z"/></svg>Email</span>
-            <span class="reach__address">nivalkarkaushik@gmail.com</span>
+            <svg class="reach__icon" viewBox="0 0 16 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#0d2a66" d="M0 0h16v12H0z"/><path fill="#4fb0ff" d="M1 1h14v10H1z"/><path fill="#d9f0ff" d="M1 1h14v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7V7H6V6H5V5H4V4H3V3H2V2H1z"/><path fill="#1f74d8" d="M1 10h1V9h1V8h1V7h1v1H4v1H3v1H2v1H1zM15 10h-1V9h-1V8h-1V7h-1v1h1v1h1v1h1v1h1z"/></svg>
+            <span class="reach__name">Email</span>
           </a>
         </li>
         <li>
           <a class="reach__block" href="https://www.linkedin.com/in/kaushik-nivalkar/" target="_blank" rel="noopener noreferrer" data-reach>
-            <span class="reach__name"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h3v3H0zM0 4h3v8H0zM4 4h3v1h1V4h3v1h1v7H9V7H7v5H4z"/></svg>LinkedIn</span>
+            <svg class="reach__icon" viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="#0a3d7a" d="M1 0h12v1h1v12h-1v1H1v-1H0V1h1z"/><path fill="#1f7ad8" d="M1 1h12v12H1z"/><path fill="#ffffff" d="M3 3h2v2H3zM3 6h2v5H3zM6 6h2v1h1V6h2v1h1v4h-2V8H8v3H6z"/></svg>
+            <span class="reach__name">LinkedIn</span>
             <span class="reach__address">in/kaushik-nivalkar</span><span class="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
         <li>
           <a class="reach__block" href="https://github.com/nivalkar-kaushik" target="_blank" rel="noopener noreferrer" data-reach>
-            <span class="reach__name"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3Z"/></svg>GitHub</span>
+            <svg class="reach__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d1c19" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+            <span class="reach__name">GitHub</span>
             <span class="reach__address">nivalkar-kaushik</span><span class="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
       </ul>
+
+      <p class="mail frame">
+        <span class="mail__address" data-mail>nivalkarkaushik@gmail.com</span>
+        <button class="mail__copy" type="button" data-copy-mail>Copy</button>
+      </p>
 
       <p class="notice" role="status" data-notice></p>
 
       <canvas class="layer layer--front" data-layer-front aria-hidden="true"></canvas>
 
       <div class="floor">
-        <p class="floor__hint"><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump <kbd>Click</kbd> open a block. Climb the steps and jump on the flagpole.</p>
+        <p class="floor__hint"><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump <kbd>Click</kbd> open a block</p>
+        <p class="banner frame">
+          <canvas class="star star--start" data-star aria-hidden="true"></canvas>
+          Thanks for visiting!
+          <canvas class="star star--end" data-star aria-hidden="true"></canvas>
+        </p>
         <a class="floor__back" href="#home">Back to World 1-1</a>
       </div>
 

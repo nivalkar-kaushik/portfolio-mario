@@ -35,6 +35,10 @@
   }
 
   const brick = brickTile("#5f2613", "#c4652b", "#e98f4b", "#994519");
+  /* A piece of a smashed brick */
+  const brickChip = makeCanvas(6, 6);
+  brickChip.getContext("2d").drawImage(brick, 1, 1, 6, 6, 0, 0, 6, 6);
+
   const caveBrick = brickTile("#06222f", "#17708f", "#5cc7dd", "#0d4a63");
 
   const caveStone = tile((ctx) => {
@@ -177,8 +181,9 @@
     for (let x = 60, i = 0; x < width + 20; x += 118, i++) {
       hill(ctx, x, groundY, 15 + (i % 2) * 6, "#37983a", "#63c24a");
     }
-    // Below 220 art pixels the castle would sit behind the resume and work blocks
-    if (!ledge && width >= 220) castle(ctx, width - 78, groundY);
+    // Without the ledge the castle stands on the ground, if there is room beside the pipe
+    const clearX = world.pipe ? world.pipe.x + world.pipe.w + 4 : 142;
+    if (!ledge && width - 78 >= clearX) castle(ctx, width - 78, groundY);
     terrain(ctx, 0, groundY, width, world.height - groundY);
     if (ledge) {
       castle(ctx, width - 80, ledge.y);
@@ -211,6 +216,7 @@
   window.PixelScenery = {
     TILE,
     brick,
+    brickChip,
     question: questionTile(false),
     questionUsed: questionTile(true),
     clouds: [cloud(1), cloud(.7), cloud(.5)],
